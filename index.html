@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex, nofollow">
 <title>Ronnie Albero — Actor | SAG-AFTRA Eligible</title>
 <meta name="description" content="Ronnie Albero is a SAG-AFTRA Eligible actor and U.S. Air Force veteran based in Virginia. Known for law enforcement, authority figures, and father roles in film and television. Represented by Liquid Talent.">
 <meta property="og:title" content="Ronnie Albero — Actor">
@@ -61,7 +61,7 @@
   .credit .role{color:var(--muted);text-align:right}
   .credit .prod{color:var(--muted)}
   .credit span:first-child{min-width:0}
-    @media (max-width:640px){nav.tabs{gap:.8rem;padding:1rem 1rem 0}nav.tabs button{font-size:.78rem}.credit{flex-direction:column;gap:.15rem;padding:.6rem 0}.credit .role{text-align:left}}
+  @media (max-width:640px){nav.tabs{gap:.8rem;padding:1rem 1rem 0}nav.tabs button{font-size:.78rem}.credit{flex-direction:column;gap:.15rem;padding:.6rem 0}.credit .role{text-align:left}}
   .skills{font-size:1.05rem;line-height:1.75;color:#ddd8cf}
   .btnrow{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:1.6rem}
   .btnrow a{
@@ -73,6 +73,9 @@
   .gallery img{width:100%;height:340px;object-fit:contain;background:#000;object-position:top;border-radius:10px;border:1px solid var(--line)}
   .big{font-size:1.2rem;line-height:1.7}
   .contactline{font-size:1.25rem;margin:.5rem 0}
+  .reelwrap{max-width:860px;margin:0 auto}
+  .reelwrap video{width:100%;aspect-ratio:16/9;background:#000;border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+  .reelcap{font-family:Arial,Helvetica,sans-serif;color:var(--muted);font-size:.95rem;letter-spacing:.06em;text-align:center;margin-top:1rem}
   footer{display:none;position:relative;z-index:2;text-align:center;color:var(--muted);font-family:Arial,Helvetica,sans-serif;font-size:.8rem;padding:1rem}
 </style>
 </head>
@@ -83,10 +86,11 @@
   <img class="bg" src="headshot-11.jpg" alt="Ronnie Albero headshot">
   <div class="shade"></div>
   <nav class="tabs">
-        <button data-open="resume">R&eacute;sum&eacute;</button>
+    <button data-open="reel">Reel</button>
+    <button data-open="resume">R&eacute;sum&eacute;</button>
     <button data-open="photos">Photos</button>
-        <button data-open="agent">Agent</button>
-        <button data-open="contact">Contact</button>
+    <button data-open="agent">Agent</button>
+    <button data-open="contact">Contact</button>
   </nav>
   <div class="content">
     <div class="tagline">Actor · SAG-AFTRA Eligible</div>
@@ -94,6 +98,27 @@
     <div class="stats">6&#8242;3&#8243; &middot; 270 lbs &middot; Military veteran</div>
   </div>
 </main>
+
+<!-- ============ REEL ============ -->
+<section class="panel" id="panel-reel">
+  <img class="bgimg" src="headshot-11.jpg" alt="">
+  <div class="inner">
+    <button class="backbtn" data-close>&larr; Back</button>
+    <div class="kicker">Acting Reel</div>
+    <h2>Ronnie Albero</h2>
+    <div class="reelwrap">
+      <video controls preload="metadata" poster="reel-cover.jpg" playsinline>
+        <source src="Ronnie_Albero_Reel.mp4" type="video/mp4">
+        Your browser does not support video playback. <a href="Ronnie_Albero_Reel.mp4">Download the reel</a>.
+      </video>
+      <p class="reelcap">Ronnie Albero &middot; SAG-AFTRA Eligible &middot; Represented by Liquid Talent</p>
+      <div class="btnrow" style="justify-content:center;margin-top:1.2rem">
+        <a href="Ronnie_Albero_Reel.mp4" download>Download reel (MP4)</a>
+        <a href="Ronnie_Albero_Resume.pdf" target="_blank" rel="noopener">View r&eacute;sum&eacute; (PDF)</a>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- ============ RESUME ============ -->
 <section class="panel" id="panel-resume">
@@ -162,7 +187,8 @@
       <img src="headshot-bluepolo-portrait.jpg" alt="Ronnie Albero headshot">
       <img src="headshot-bluepolo-closeup-portrait.jpg" alt="Ronnie Albero headshot">
       <img src="headshot-profile-portrait.jpg" alt="Ronnie Albero headshot">
-              </div>
+    </div>
+  </div>
 </section>
 
 <!-- ============ AGENT ============ -->
@@ -220,6 +246,7 @@
     window.scrollTo(0,0);
   }
   function closePanels(){
+    document.querySelectorAll('video').forEach(function(v){ v.pause(); });
     document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('open'); });
     home.style.display = ''; foot.style.display = '';
     window.scrollTo(0,0);
@@ -230,6 +257,8 @@
   document.querySelectorAll('[data-close]').forEach(function(b){
     b.addEventListener('click', closePanels);
   });
+  var startPanel = window.location.hash.replace('#','');
+  if (startPanel && document.getElementById('panel-' + startPanel)) openPanel(startPanel);
 </script>
 </body>
 </html>
